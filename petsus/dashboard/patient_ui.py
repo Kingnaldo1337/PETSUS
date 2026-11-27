@@ -298,12 +298,26 @@ def render_portal_scroll_reset() -> None:
         """<script>
         try {
             const doc = window.parent.document;
-            requestAnimationFrame(() => {
-                const main = doc.querySelector('[data-testid="stMain"]');
-                if (main) main.scrollTo({top: 0, left: 0, behavior: "instant"});
+            const parentWindow = window.parent;
+            const reset = () => {
+                [
+                    doc.documentElement,
+                    doc.body,
+                    doc.querySelector('[data-testid="stAppViewContainer"]'),
+                    doc.querySelector('[data-testid="stMain"]'),
+                    doc.querySelector('[data-testid="stMainBlockContainer"]'),
+                ].filter(Boolean).forEach(element => {
+                    element.scrollTop = 0;
+                    element.scrollLeft = 0;
+                    if (typeof element.scrollTo === "function") {
+                        element.scrollTo({top: 0, left: 0, behavior: "auto"});
+                    }
+                });
+                parentWindow.scrollTo({top: 0, left: 0, behavior: "auto"});
                 doc.documentElement.scrollTop = 0;
                 doc.body.scrollTop = 0;
-            });
+            };
+            [0, 50, 200, 600, 1200].forEach(delay => setTimeout(reset, delay));
         } catch (error) {
             console.warn("Navegação: não foi possível voltar ao topo.", error);
         }

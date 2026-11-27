@@ -54,6 +54,9 @@ def test_page_change_requests_one_scroll_reset(monkeypatch):
     assert "portal_scroll_to_top" not in state
     assert len(rendered) == 1
     assert "stMain" in rendered[0][0][0]
+    assert "stAppViewContainer" in rendered[0][0][0]
+    assert "stMainBlockContainer" in rendered[0][0][0]
+    assert "[0, 50, 200, 600, 1200]" in rendered[0][0][0]
 
     _select_portal_page("Processos")
     render_portal_scroll_reset()
