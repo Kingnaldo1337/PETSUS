@@ -148,6 +148,21 @@ st.markdown(
             background: rgba(255, 255, 255, .24) !important;
             border-color: #FFFFFF !important;
         }
+        [data-testid="stSidebar"] .st-key-patient_tour_restart button {
+            background: rgba(255, 255, 255, .10) !important;
+            border: 1px solid rgba(255, 255, 255, .42) !important;
+            color: #FFFFFF !important;
+            font-weight: 650;
+        }
+        [data-testid="stSidebar"] .st-key-patient_tour_restart button p,
+        [data-testid="stSidebar"] .st-key-patient_tour_restart button span {
+            color: #FFFFFF !important;
+        }
+        [data-testid="stSidebar"] .st-key-patient_tour_restart button:hover,
+        [data-testid="stSidebar"] .st-key-patient_tour_restart button:focus {
+            background: rgba(255, 255, 255, .22) !important;
+            border-color: rgba(255, 255, 255, .85) !important;
+        }
         .sidebar-logo { padding: 1.0rem 0 .95rem 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.18); margin-bottom: .75rem; }
         .sidebar-logo .icon { font-size: 3.25rem; line-height: 1; margin-bottom: .25rem; }
         .sidebar-logo .title { font-size: 1.75rem; font-weight: 900; line-height: 1; letter-spacing: .03em; }
