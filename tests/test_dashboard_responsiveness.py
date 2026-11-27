@@ -76,6 +76,13 @@ def test_manager_specific_pages_hidden_from_patients():
         assert hidden not in user_pages
 
 
+def test_prevention_page_is_temporarily_hidden_from_navigation():
+    manager_pages, page_map = navigation_for(True)
+
+    assert "Prevenção" not in manager_pages
+    assert "Prevenção" not in page_map
+
+
 def test_dense_tracking_chart_reserves_space_for_every_multiline_label():
     df = pd.DataFrame({
         "etapa": [f"Etapa de cumprimento na rede de saúde número {index}" for index in range(24)],

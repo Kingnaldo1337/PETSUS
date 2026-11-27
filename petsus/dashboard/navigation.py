@@ -5,7 +5,7 @@ import unicodedata
 
 MANAGER_PAGES = (
     "Visão Geral", "Processos", "Andamento", "Demandas", "Medicamentos", "Competência",
-    "Custos", "Prevenção", "Geografia", "Pacientes", "Gestão interna", "Ajuda e feedback",
+    "Custos", "Geografia", "Pacientes", "Gestão interna", "Ajuda e feedback",
 )
 USER_PAGE_MAP = {
     "Meu acompanhamento": "Meu acompanhamento",
