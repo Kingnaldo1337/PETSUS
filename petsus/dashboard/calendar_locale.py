@@ -12,6 +12,7 @@ CALENDAR_TRANSLATIONS = {
     "Select…": "Selecionar...",
     "Quick select a date range": "Selecionar um período",
     "Choose date": "Escolher data",
+    "Choose date range": "Escolher período",
     "Clear date": "Limpar data",
     "Clear dates": "Limpar datas",
     "Today": "Hoje",
@@ -64,11 +65,29 @@ TABLE_TRANSLATIONS = {
     "Average length": "Comprimento médio", "Maximum length": "Comprimento máximo",
     "Minimum length": "Comprimento mínimo", "Range": "Amplitude",
     "Values": "Valores", "Based on sample": "Com base em uma amostra",
+    "Show/hide columns": "Mostrar/ocultar colunas",
+    "Download as CSV": "Baixar como CSV",
+    "Search": "Pesquisar",
+    "Previous Result": "Resultado anterior",
+    "Next Result": "Próximo resultado",
+    "Close Search": "Fechar pesquisa",
+    "Type to search": "Digite para pesquisar",
+}
+
+WIDGET_TRANSLATIONS = {
+    "Choose an option": "Escolher uma opção",
+    "Choose options": "Escolher opções",
+    "Choose or add an option": "Escolher ou adicionar uma opção",
+    "Choose or add options": "Escolher ou adicionar opções",
+    "Add an option": "Adicionar uma opção",
+    "Add options": "Adicionar opções",
+    "No options to select": "Nenhuma opção disponível",
+    "No options to select.": "Nenhuma opção disponível.",
 }
 
 
 def render_calendar_portuguese() -> None:
-    """Traduz calendários e menus de tabela, sem alterar valores das células."""
+    """Traduz controles nativos sem alterar valores das células."""
     runtime = """(() => {
         if (window.__dashjusPortugueseMenus) return;
         window.__dashjusPortugueseMenus = true;
@@ -76,10 +95,20 @@ def render_calendar_portuguese() -> None:
         const dictionary = new Map(Object.entries(translations).map(([a,b]) => [a.toLowerCase(), b]));
         const translate = value => {
             const key = value.trim().toLowerCase();
-            return dictionary.has(key) ? value.replace(value.trim(), dictionary.get(key)) : value;
+            if (dictionary.has(key)) return value.replace(value.trim(), dictionary.get(key));
+            const resultText = value.trim().match(/^(\\d+) results?$/i);
+            if (resultText) return value.replace(value.trim(), `${resultText[1]} resultado${resultText[1] === '1' ? '' : 's'}`);
+            const resultPosition = value.trim().match(/^(\\d+) of (over 1000|\\d+ results?)$/i);
+            if (resultPosition) {
+                const total = resultPosition[2].toLowerCase() === 'over 1000'
+                    ? 'mais de 1000'
+                    : resultPosition[2].replace(/results?/i, match => match.toLowerCase() === 'result' ? 'resultado' : 'resultados');
+                return value.replace(value.trim(), `${resultPosition[1]} de ${total}`);
+            }
+            return value;
         };
         const refresh = () => {
-            document.querySelectorAll('[data-testid^="stDateInput"], [data-testid="stDataFrameColumnMenu"], [data-testid="stDataFrameColumnFormattingMenu"], [data-testid="stDataFrameStatisticsMenu"], [data-testid="stDataFrameButtonActionMenu"]').forEach(root => {
+            document.querySelectorAll('[data-testid^="stDateInput"], [data-testid="stSelectbox"], [data-testid="stMultiSelect"], [data-testid="stRadio"], [data-testid="stDataFrameResizable"], [data-testid="stDataFrameColumnMenu"], [data-testid="stDataFrameColumnFormattingMenu"], [data-testid="stDataFrameStatisticsMenu"], [data-testid="stDataFrameButtonActionMenu"]').forEach(root => {
                 const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
                 let node;
                 while ((node = walker.nextNode())) {
@@ -105,7 +134,10 @@ def render_calendar_portuguese() -> None:
         observer.observe(document.body, {childList:true, subtree:true, characterData:true,
             attributes:true, attributeFilter:['aria-label', 'title', 'placeholder']});
         refresh();
-    })();""".replace("TRANSLATIONS", json.dumps(CALENDAR_TRANSLATIONS | TABLE_TRANSLATIONS, ensure_ascii=True))
+    })();""".replace(
+        "TRANSLATIONS",
+        json.dumps(CALENDAR_TRANSLATIONS | TABLE_TRANSLATIONS | WIDGET_TRANSLATIONS, ensure_ascii=True),
+    )
     # O observador precisa pertencer à página principal, não ao iframe transitório.
     payload = json.dumps(runtime, ensure_ascii=True).replace("<", "\\u003c")
     components.html(
