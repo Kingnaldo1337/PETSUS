@@ -22,7 +22,7 @@ from petsus.dashboard.vlibras import render_vlibras
 from petsus.dashboard.calendar_locale import render_calendar_portuguese
 from petsus.dashboard.chatbot import render_chatbot
 from petsus.dashboard.patient import render_patient_page
-from petsus.dashboard.patient_ui import icon, render_portal_header, render_portal_navigation, render_portal_sidebar, render_portal_styles
+from petsus.dashboard.patient_ui import icon, render_portal_header, render_portal_navigation, render_portal_scroll_reset, render_portal_sidebar, render_portal_styles
 from petsus.dashboard.support import data_metadata, render_support_page
 from petsus.dashboard.navigation import navigation_for, subtitle_for
 from dashboard.views import render_pages as render_dashboard_page
@@ -354,6 +354,7 @@ with st.sidebar:
     if st.button("Sair", use_container_width=True, key="logout_button"):
         logout()
 
+render_portal_scroll_reset()
 render_portal_header(page_label, subtitle_for(pagina, auth_user.is_manager), metadata, REFERENCE_DATE, is_manager=auth_user.is_manager)
 visit_token = st.session_state.setdefault("usage_visit_token", secrets.token_urlsafe(24))
 governance.record_page_view(auth_user.role, pagina, visit_token)

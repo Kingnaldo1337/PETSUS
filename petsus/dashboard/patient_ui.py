@@ -5,6 +5,7 @@ from html import escape
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from petsus.dashboard.navigation import MATERIAL_ICONS, PAGE_ICONS, navigation_key
 from petsus.dashboard.motion import MOTION_CSS, header_art
@@ -61,14 +62,14 @@ def render_display_controls(prefix: str = "patient") -> None:
 
 
 def open_patient_help(intent: str = "contact", process_id: str | None = None) -> None:
-    st.session_state["dashboard_navigation"] = "Ajuda e contato"
+    _select_portal_page("Ajuda e contato")
     st.session_state["patient_support_intent"] = intent
     st.session_state["feedback_process"] = str(process_id) if process_id else ""
 
 
 def open_patient_process(process_id: str) -> None:
     st.session_state["patient_process"] = str(process_id)
-    st.session_state["dashboard_navigation"] = "Meu acompanhamento"
+    _select_portal_page("Meu acompanhamento")
 
 
 def render_portal_styles(is_manager: bool = False) -> None:
@@ -285,7 +286,31 @@ def render_portal_navigation(page_labels: list[str]) -> str:
 
 
 def _select_portal_page(page: str) -> None:
+    if st.session_state.get("dashboard_navigation") != page:
+        st.session_state["portal_scroll_to_top"] = True
     st.session_state["dashboard_navigation"] = page
+
+
+def render_portal_scroll_reset() -> None:
+    if not st.session_state.pop("portal_scroll_to_top", False):
+        return
+    components.html(
+        """<script>
+        try {
+            const doc = window.parent.document;
+            requestAnimationFrame(() => {
+                const main = doc.querySelector('[data-testid="stMain"]');
+                if (main) main.scrollTo({top: 0, left: 0, behavior: "instant"});
+                doc.documentElement.scrollTop = 0;
+                doc.body.scrollTop = 0;
+            });
+        } catch (error) {
+            console.warn("Navegação: não foi possível voltar ao topo.", error);
+        }
+        </script>""",
+        height=0,
+        scrolling=False,
+    )
 
 
 def render_portal_header(page: str, subtitle: str, metadata: dict, reference_date, is_manager: bool = False) -> None:

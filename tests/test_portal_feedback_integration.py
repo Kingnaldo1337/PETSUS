@@ -7,6 +7,7 @@ from streamlit.testing.v1 import AppTest
 from auth import AuthStore
 from petsus import config
 from petsus.dashboard.navigation import navigation_for, navigation_key
+from petsus.dashboard.patient_ui import _select_portal_page, render_portal_scroll_reset
 
 
 @pytest.fixture
@@ -36,6 +37,27 @@ def navigate(app, page):
 
 def navigation_labels(app):
     return [button.label for button in app.sidebar.button if str(button.key).startswith("nav_")]
+
+
+def test_page_change_requests_one_scroll_reset(monkeypatch):
+    from petsus.dashboard import patient_ui
+
+    state = {"dashboard_navigation": "Visão Geral"}
+    rendered = []
+    monkeypatch.setattr(patient_ui.st, "session_state", state)
+    monkeypatch.setattr(patient_ui.components, "html", lambda *args, **kwargs: rendered.append((args, kwargs)))
+
+    _select_portal_page("Processos")
+    assert state["portal_scroll_to_top"] is True
+    render_portal_scroll_reset()
+
+    assert "portal_scroll_to_top" not in state
+    assert len(rendered) == 1
+    assert "stMain" in rendered[0][0][0]
+
+    _select_portal_page("Processos")
+    render_portal_scroll_reset()
+    assert len(rendered) == 1
 
 
 def test_patient_portal_has_only_own_processes_and_no_analytics(portal_source):
