@@ -299,6 +299,8 @@ def render_portal_navigation(page_labels: list[str]) -> str:
 def _select_portal_page(page: str) -> None:
     if st.session_state.get("dashboard_navigation") != page:
         st.session_state["portal_scroll_to_top"] = True
+        # A mudança do HTML força o Streamlit a executar o iframe novamente.
+        st.session_state["portal_navigation_revision"] = st.session_state.get("portal_navigation_revision", 0) + 1
     st.session_state["dashboard_navigation"] = page
 
 
@@ -306,6 +308,7 @@ def render_portal_scroll_reset() -> None:
     if not st.session_state.pop("portal_scroll_to_top", False):
         return
     components.html(
+        f'<!-- navigation revision: {st.session_state["portal_navigation_revision"]} -->'
         """<script>
         try {
             const doc = window.parent.document;

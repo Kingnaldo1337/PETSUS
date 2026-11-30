@@ -47,7 +47,7 @@ def test_portuguese_localization_covers_streamlit_widget_labels():
 
 def test_portal_navigation_does_not_keep_user_scroll_locked():
     with (
-        patch("petsus.dashboard.patient_ui.st.session_state", {"portal_scroll_to_top": True}),
+        patch("petsus.dashboard.patient_ui.st.session_state", {"portal_scroll_to_top": True, "portal_navigation_revision": 1}),
         patch("petsus.dashboard.patient_ui.components.html") as render,
     ):
         render_portal_scroll_reset()

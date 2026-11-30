@@ -56,11 +56,16 @@ def test_page_change_requests_one_scroll_reset(monkeypatch):
     assert "stMain" in rendered[0][0][0]
     assert "stAppViewContainer" in rendered[0][0][0]
     assert "stMainBlockContainer" in rendered[0][0][0]
-    assert "[0, 50, 200, 600, 1200]" in rendered[0][0][0]
+    assert "navigation revision: 1" in rendered[0][0][0]
 
     _select_portal_page("Processos")
     render_portal_scroll_reset()
     assert len(rendered) == 1
+
+    _select_portal_page("Visão Geral")
+    render_portal_scroll_reset()
+    assert len(rendered) == 2
+    assert "navigation revision: 2" in rendered[1][0][0]
 
 
 def test_patient_portal_has_only_own_processes_and_no_analytics(portal_source):
