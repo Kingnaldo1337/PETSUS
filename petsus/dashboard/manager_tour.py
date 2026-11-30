@@ -34,7 +34,7 @@ PAGE_GUIDES = {
     ),
     "Competência": (
         "Responsabilidade administrativa e competência judicial são dimensões distintas. Esta página apoia a revisão dos registros.",
-        ('.st-key-manager_panel_responsabilidade_por_processo', 'Responsabilidade por processo', 'Selecione um processo para conferir o ente indicado. A definição das partes exige avaliação jurídica.'),
+        ('.st-key-manager_panel_responsabilidade_por_processo', 'Responsabilidade por processo', 'Filtre pelo município e digite o número do processo para conferir o ente indicado. A definição das partes exige avaliação jurídica.'),
         ('.st-key-manager_panel_competencia_e_incorporacao_a_rename', 'Competência e RENAME', 'Compare a competência indicada e a incorporação à lista RENAME.'),
     ),
     "Custos": (

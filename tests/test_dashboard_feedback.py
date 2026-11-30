@@ -122,6 +122,30 @@ _render_responsibility_detail(pd.DataFrame({
     assert not app.exception
 
 
+def test_responsibility_consultation_filters_processes_by_municipality():
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_string('''
+import pandas as pd
+from dashboard.views import _render_responsibility_detail
+_render_responsibility_detail(pd.DataFrame({
+    "processo_id": ["P1", "P2", "P3"],
+    "municipio": ["Fortaleza", "Fortaleza", "Sobral"],
+    "uf": ["CE", "CE", "CE"],
+    "ente_responsavel": ["Estado", "Município", "União"],
+}))
+''').run()
+    app.selectbox(key="competency_municipality").select("Fortaleza").run()
+    assert app.selectbox(key="competency_process").options == ["P1 · Fortaleza · CE", "P2 · Fortaleza · CE"]
+    app.selectbox(key="competency_process").select("P2").run()
+    assert app.metric[0].value == "Município"
+    app.selectbox(key="competency_municipality").select("Sobral").run()
+    assert app.selectbox(key="competency_process").value is None
+    app.selectbox(key="competency_process").select("P3").run()
+    assert app.metric[0].value == "União"
+    assert not app.exception
+
+
 def test_empty_distributions_on_same_page_have_distinct_stable_element_keys():
     from streamlit.testing.v1 import AppTest
 

@@ -25,9 +25,43 @@ def _render_responsibility_detail(dff):
         section_title("Responsabilidade indicada por processo")
         st.caption("Consulta operacional para apoiar a revisão do ente responsável. A indicação vem do cadastro e precisa de avaliação jurídica antes da definição das partes da ação.")
         rows = dff.drop_duplicates("processo_id").copy()
+        if "municipio" in rows:
+            municipality_options = sorted(rows["municipio"].dropna().astype(str).unique())
+            if st.session_state.get("competency_municipality") not in municipality_options:
+                st.session_state["competency_municipality"] = None
+            municipality = st.selectbox(
+                "Filtrar processos por município (opcional)",
+                municipality_options,
+                index=None,
+                placeholder="Todos os municípios",
+                key="competency_municipality",
+            )
+            if municipality is not None:
+                rows = rows.loc[rows["municipio"].astype(str).eq(municipality)]
         ids = rows["processo_id"].astype(str)
-        selected = st.selectbox("Consultar responsabilidade do processo", ids.tolist(), index=None,
-            placeholder="Selecione ou digite o número do processo", key="competency_process")
+        process_ids = sorted(ids.unique())
+        process_labels = {
+            str(row["processo_id"]): " · ".join(
+                value for value in [
+                    str(row["processo_id"]),
+                    str(row.get("municipio", "")).strip(),
+                    str(row.get("uf", "")).strip(),
+                ]
+                if value and value.lower() != "nan"
+            )
+            for _, row in rows.iterrows()
+        }
+        if st.session_state.get("competency_process") not in process_ids:
+            st.session_state["competency_process"] = None
+        st.caption(f"{len(process_ids)} processo(s) disponível(is) para consulta.")
+        selected = st.selectbox(
+            "Consultar responsabilidade do processo",
+            process_ids,
+            index=None,
+            format_func=lambda process_id: process_labels[process_id],
+            placeholder="Digite o número do processo para localizar",
+            key="competency_process",
+        )
         if selected is None:
             return
         process = rows.loc[ids.eq(selected)].iloc[0]
