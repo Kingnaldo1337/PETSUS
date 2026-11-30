@@ -75,22 +75,20 @@ def open_patient_process(process_id: str) -> None:
 def render_portal_styles(is_manager: bool = False) -> None:
     css = MOTION_CSS + """
     .patient-portal-marker {display:none;}
-    [data-testid="stHeader"] {background:transparent!important;height:0!important;min-height:0!important;padding:0!important;overflow:visible!important;}
-    div[data-testid="stElementContainer"]:has(iframe[height="0"]),
-    div[data-testid="stElementContainer"]:has(> div[data-testid="stIFrame"] iframe[height="0"]),
-    div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > style:only-child),
-    div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .patient-portal-marker),
-    div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .manager-portal-marker),
-    div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .auth-screen-marker),
-    div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"]:empty) {
-        position:absolute!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;
+    [data-testid="stHeader"], header[data-testid="stHeader"], [data-testid="stDecoration"] {display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;}
+    div[data-testid="stElementContainer"]:has(iframe),
+    div[data-testid="stElementContainer"]:has(.patient-portal-marker),
+    div[data-testid="stElementContainer"]:has(.manager-portal-marker),
+    div[data-testid="stElementContainer"]:has(.auth-screen-marker),
+    div[data-testid="stElementContainer"]:has(style):not(:has(h1, h2, h3, h4, p, a, button, svg, input)) {
+        position:absolute!important;top:-9999px!important;left:-9999px!important;width:0!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;
     }
-    div[data-testid="stElementContainer"]:has(> .st-key-support_chat_launcher) {
-        position:fixed!important;bottom:0!important;right:0!important;width:0!important;height:0!important;margin:0!important;padding:0!important;overflow:visible!important;
+    div[data-testid="stElementContainer"]:has(.st-key-support_chat_launcher) {
+        position:fixed!important;bottom:5rem!important;right:1.2rem!important;width:auto!important;height:0!important;margin:0!important;padding:0!important;z-index:99990!important;overflow:visible!important;
     }
     .stApp:has(.patient-portal-marker) {--patient-ink:#122C50;--patient-muted:#5D7088;--patient-border:#E0E8F2;--patient-teal:#087F8C;--portal-shadow:0 6px 24px #16375508;--portal-radius:18px;}
     .stApp:has(.patient-portal-marker) [data-testid="stMain"] {background:radial-gradient(ellipse at 90% 0%,#EAF4FA 0%,#F3F7FC 42%,#F6F8FC 100%);}
-    .stApp:has(.patient-portal-marker) [data-testid="stMain"] .block-container {max-width:1240px!important;margin-inline:auto;padding:1rem 2rem 1.3rem!important;}
+    .stApp:has(.patient-portal-marker) [data-testid="stMain"] .block-container {max-width:1240px!important;margin-inline:auto;padding:0.35rem 2rem 1.3rem!important;}
     .stApp:has(.patient-portal-marker) [data-testid="stMain"] [data-testid="stVerticalBlock"] {gap:.8rem;}
     .stApp:has(.patient-portal-marker) [data-testid="stSidebar"] {background:linear-gradient(165deg,#102F56 0%,#0C294C 65%,#0B2545 100%);border-right:1px solid #173F63;}
     .stApp:has(.patient-portal-marker) [data-testid="stSidebarUserContent"] {padding-top:.35rem;}
@@ -205,7 +203,7 @@ def render_portal_styles(is_manager: bool = False) -> None:
     .stApp:has(.patient-portal-marker) [data-testid="stExpander"] summary {font-size:.8rem;}
     .stApp:has(.patient-portal-marker) .patient-icon {display:inline-block;vertical-align:middle;flex-shrink:0;}
     @media(max-width:900px) {
-        .stApp:has(.patient-portal-marker) [data-testid="stMain"] .block-container {padding-inline:1.1rem;padding-top:1rem!important;}
+        .stApp:has(.patient-portal-marker) [data-testid="stMain"] .block-container {padding-inline:1.1rem;padding-top:0.35rem!important;}
         .st-key-patient_header [data-testid="stHorizontalBlock"] {grid-template-columns:1fr;gap:.8rem;}
         .st-key-patient_display_controls [data-testid="stHorizontalBlock"] {display:flex!important;}
     }
@@ -221,7 +219,7 @@ def render_portal_styles(is_manager: bool = False) -> None:
         .patient-record-details {grid-template-columns:1fr;gap:.6rem;}
     }
     @media(max-width:540px) {
-        .stApp:has(.patient-portal-marker) [data-testid="stMain"] .block-container {padding-inline:.8rem;padding-top:.85rem!important;}
+        .stApp:has(.patient-portal-marker) [data-testid="stMain"] .block-container {padding-inline:.8rem;padding-top:0.35rem!important;}
         .patient-status-grid {grid-template-columns:1fr;}
         .st-key-patient_bottom [data-testid="stHorizontalBlock"] {grid-template-columns:1fr;}
         .st-key-patient_help [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -319,18 +317,23 @@ def render_portal_scroll_reset() -> None:
                     doc.querySelector('[data-testid="stAppViewContainer"]'),
                     doc.querySelector('[data-testid="stMain"]'),
                     doc.querySelector('[data-testid="stMainBlockContainer"]'),
+                    doc.querySelector('.main'),
+                    doc.querySelector('.block-container'),
                 ].filter(Boolean).forEach(element => {
                     element.scrollTop = 0;
                     element.scrollLeft = 0;
                     if (typeof element.scrollTo === "function") {
-                        element.scrollTo({top: 0, left: 0, behavior: "auto"});
+                        element.scrollTo({top: 0, left: 0, behavior: "instant"});
                     }
                 });
-                parentWindow.scrollTo({top: 0, left: 0, behavior: "auto"});
+                doc.querySelectorAll('*').forEach(element => {
+                    if (element.scrollTop > 0) element.scrollTop = 0;
+                });
+                parentWindow.scrollTo({top: 0, left: 0, behavior: "instant"});
                 doc.documentElement.scrollTop = 0;
                 doc.body.scrollTop = 0;
             };
-            [0, 50, 200, 600, 1200].forEach(delay => setTimeout(reset, delay));
+            [0, 50, 200, 600, 1200].concat([100, 400, 800, 1600, 2400, 3000]).forEach(delay => setTimeout(reset, delay));
         } catch (error) {
             console.warn("Navegação: não foi possível voltar ao topo.", error);
         }
@@ -371,7 +374,7 @@ def render_portal_header(page: str, subtitle: str, metadata: dict, reference_dat
 def _manager_styles() -> str:
     css = """
     .manager-portal-marker {display:none;}
-    .stApp:has(.manager-portal-marker) [data-testid="stMain"] .block-container {max-width:1540px!important;padding-top:1rem!important;}
+    .stApp:has(.manager-portal-marker) [data-testid="stMain"] .block-container {max-width:1540px!important;padding-top:0.35rem!important;}
     .stApp:has(.manager-portal-marker) [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {font-size:.75rem;line-height:1.5;}
     .stApp:has(.manager-portal-marker) [data-testid="stSidebar"] [data-testid="stExpander"] details {background:#FFFFFF07;border:1px solid #FFFFFF26;border-radius:9px;box-shadow:none;}
     .stApp:has(.manager-portal-marker) [data-testid="stSidebar"] [data-testid="stExpander"] summary {background:#FFFFFF07!important;border-radius:8px!important;padding:.6rem .65rem;}
