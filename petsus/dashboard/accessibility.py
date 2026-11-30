@@ -53,7 +53,7 @@ def render_accessibility_controls(show_sidebar: bool = True) -> None:
     [data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"] {
         color:#FFFFFF!important;opacity:1!important;
     }
-    .stApp [data-testid="stMain"] .block-container {padding-top:3.75rem;}
+    .stApp [data-testid="stMain"] .block-container {padding-top:1rem!important;}
     """
     if large:
         css += "html{font-size:20px!important}.stApp p,.stApp label,.stApp li,.stApp input{font-size:1.1rem!important}.metric-label,.metric-sub,.small-note{font-size:1rem!important}"
