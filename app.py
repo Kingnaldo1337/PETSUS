@@ -46,16 +46,18 @@ st.markdown(
         html, body, .stApp { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
         .stApp input,.stApp textarea,.stApp button {font-family:inherit;}
         .stApp, [data-testid="stAppViewContainer"], .main { background: #F4F7FB; color: #0B2459; }
-        [data-testid="stHeader"] {
-            background: transparent !important;
+        [data-testid="stHeader"], header[data-testid="stHeader"], [data-testid="stDecoration"] {
+            display: none !important;
             height: 0 !important;
             min-height: 0 !important;
+            max-height: 0 !important;
             padding: 0 !important;
-            overflow: visible !important;
+            margin: 0 !important;
         }
-        .block-container {
+        .block-container,
+        .stApp [data-testid="stMain"] .block-container {
             max-width: 1700px;
-            padding-top: 1rem !important;
+            padding-top: 0.35rem !important;
             padding-bottom: 1.2rem;
             padding-left: 1.2rem;
             padding-right: 1.2rem;
@@ -63,14 +65,15 @@ st.markdown(
             container-name: dashboard;
         }
         /* Remove o espaço em branco de elementos invisíveis/técnicos no fluxo principal */
-        div[data-testid="stElementContainer"]:has(iframe[height="0"]),
-        div[data-testid="stElementContainer"]:has(> div[data-testid="stIFrame"] iframe[height="0"]),
-        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > style:only-child),
-        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .patient-portal-marker),
-        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .manager-portal-marker),
-        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .auth-screen-marker),
-        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"]:empty) {
+        div[data-testid="stElementContainer"]:has(iframe),
+        div[data-testid="stElementContainer"]:has(.patient-portal-marker),
+        div[data-testid="stElementContainer"]:has(.manager-portal-marker),
+        div[data-testid="stElementContainer"]:has(.auth-screen-marker),
+        div[data-testid="stElementContainer"]:has(style):not(:has(h1, h2, h3, h4, p, a, button, svg, input)) {
             position: absolute !important;
+            top: -9999px !important;
+            left: -9999px !important;
+            width: 0 !important;
             height: 0 !important;
             min-height: 0 !important;
             max-height: 0 !important;
@@ -80,14 +83,15 @@ st.markdown(
             pointer-events: none !important;
             opacity: 0 !important;
         }
-        div[data-testid="stElementContainer"]:has(> .st-key-support_chat_launcher) {
+        div[data-testid="stElementContainer"]:has(.st-key-support_chat_launcher) {
             position: fixed !important;
-            bottom: 0 !important;
-            right: 0 !important;
-            width: 0 !important;
+            bottom: 5rem !important;
+            right: 1.2rem !important;
+            width: auto !important;
             height: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
+            z-index: 99990 !important;
             overflow: visible !important;
         }
         [data-testid="stSidebar"] { background: linear-gradient(180deg, #083E82 0%, #072F66 52%, #061F45 100%); }
@@ -274,7 +278,7 @@ st.markdown(
             [data-testid="stDataFrame"] { max-width: 100%; overflow-x: auto; }
         }
         @media (max-width: 768px) {
-            .block-container { padding: .7rem .65rem 1rem; }
+            .block-container { padding: .35rem .65rem 1rem; }
             [data-testid="stHorizontalBlock"] { flex-wrap: wrap; gap: .65rem; }
             [data-testid="stColumn"] { flex: 1 1 100% !important; min-width: 100% !important; width: 100% !important; }
             .title-main { font-size: 1.75rem; line-height: 1.08; }
