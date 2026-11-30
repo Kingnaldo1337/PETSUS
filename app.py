@@ -46,8 +46,50 @@ st.markdown(
         html, body, .stApp { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
         .stApp input,.stApp textarea,.stApp button {font-family:inherit;}
         .stApp, [data-testid="stAppViewContainer"], .main { background: #F4F7FB; color: #0B2459; }
-        [data-testid="stHeader"] { background: transparent; }
-        .block-container { max-width: 1700px; padding-top: 1.05rem; padding-bottom: 1.2rem; padding-left: 1.2rem; padding-right: 1.2rem; container-type: inline-size; container-name: dashboard; }
+        [data-testid="stHeader"] {
+            background: transparent !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+        .block-container {
+            max-width: 1700px;
+            padding-top: 1rem !important;
+            padding-bottom: 1.2rem;
+            padding-left: 1.2rem;
+            padding-right: 1.2rem;
+            container-type: inline-size;
+            container-name: dashboard;
+        }
+        /* Remove o espaço em branco de elementos invisíveis/técnicos no fluxo principal */
+        div[data-testid="stElementContainer"]:has(iframe[height="0"]),
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stIFrame"] iframe[height="0"]),
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > style:only-child),
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .patient-portal-marker),
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .manager-portal-marker),
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"] > .auth-screen-marker),
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdownContainer"]:empty) {
+            position: absolute !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            max-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
+            opacity: 0 !important;
+        }
+        div[data-testid="stElementContainer"]:has(> .st-key-support_chat_launcher) {
+            position: fixed !important;
+            bottom: 0 !important;
+            right: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
         [data-testid="stSidebar"] { background: linear-gradient(180deg, #083E82 0%, #072F66 52%, #061F45 100%); }
         [data-testid="stSidebar"] * { color: white; }
         /* Mantém os ícones de ajuda legíveis sobre o fundo azul da barra lateral. */
