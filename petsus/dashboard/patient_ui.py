@@ -312,28 +312,23 @@ def render_portal_scroll_reset() -> None:
             const parentWindow = window.parent;
             const reset = () => {
                 [
-                    doc.documentElement,
-                    doc.body,
                     doc.querySelector('[data-testid="stAppViewContainer"]'),
                     doc.querySelector('[data-testid="stMain"]'),
                     doc.querySelector('[data-testid="stMainBlockContainer"]'),
-                    doc.querySelector('.main'),
-                    doc.querySelector('.block-container'),
                 ].filter(Boolean).forEach(element => {
-                    element.scrollTop = 0;
-                    element.scrollLeft = 0;
                     if (typeof element.scrollTo === "function") {
                         element.scrollTo({top: 0, left: 0, behavior: "instant"});
+                    } else {
+                        element.scrollTop = 0;
+                        element.scrollLeft = 0;
                     }
                 });
-                doc.querySelectorAll('*').forEach(element => {
-                    if (element.scrollTop > 0) element.scrollTop = 0;
-                });
-                parentWindow.scrollTo({top: 0, left: 0, behavior: "instant"});
-                doc.documentElement.scrollTop = 0;
-                doc.body.scrollTop = 0;
             };
-            [0, 50, 200, 600, 1200].concat([100, 400, 800, 1600, 2400, 3000]).forEach(delay => setTimeout(reset, delay));
+            reset();
+            parentWindow.requestAnimationFrame(() => {
+                reset();
+                parentWindow.requestAnimationFrame(reset);
+            });
         } catch (error) {
             console.warn("Navegação: não foi possível voltar ao topo.", error);
         }

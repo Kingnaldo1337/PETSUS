@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 from petsus.dashboard.calendar_locale import render_calendar_portuguese
+from petsus.dashboard.patient_ui import render_portal_scroll_reset
 from petsus.dashboard.vlibras import VLIBRAS_SCRIPT_URL, render_vlibras
 
 
@@ -40,3 +41,19 @@ def test_portuguese_localization_covers_streamlit_widget_labels():
         assert label in payload
     assert 'data-testid=\\"stSelectbox\\"' in payload
     assert 'data-testid=\\"stDataFrameResizable\\"' in payload
+    assert "setInterval" not in payload
+    assert "scrollTop" not in payload
+
+
+def test_portal_navigation_does_not_keep_user_scroll_locked():
+    with (
+        patch("petsus.dashboard.patient_ui.st.session_state", {"portal_scroll_to_top": True}),
+        patch("petsus.dashboard.patient_ui.components.html") as render,
+    ):
+        render_portal_scroll_reset()
+
+    payload = render.call_args.args[0]
+    assert "querySelectorAll('*')" not in payload
+    assert "setInterval" not in payload
+    assert "setTimeout" not in payload
+    assert payload.count("requestAnimationFrame") == 2

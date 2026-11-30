@@ -134,62 +134,6 @@ def render_calendar_portuguese() -> None:
         observer.observe(document.body, {childList:true, subtree:true, characterData:true,
             attributes:true, attributeFilter:['aria-label', 'title', 'placeholder']});
         refresh();
-
-        const resetScrollTop = () => {
-            try {
-                window.scrollTo(0, 0);
-                if (document.documentElement) document.documentElement.scrollTop = 0;
-                if (document.body) document.body.scrollTop = 0;
-                const targets = [
-                    document.documentElement,
-                    document.body,
-                    document.querySelector('[data-testid="stAppViewContainer"]'),
-                    document.querySelector('[data-testid="stMain"]'),
-                    document.querySelector('[data-testid="stMainBlockContainer"]'),
-                    document.querySelector('.main'),
-                    document.querySelector('.block-container'),
-                ];
-                targets.filter(Boolean).forEach(el => {
-                    el.scrollTop = 0;
-                    el.scrollLeft = 0;
-                    if (typeof el.scrollTo === 'function') {
-                        el.scrollTo({top: 0, left: 0, behavior: 'instant'});
-                    }
-                });
-                document.querySelectorAll('*').forEach(el => {
-                    if (el.scrollTop > 0) el.scrollTop = 0;
-                });
-            } catch (err) {}
-        };
-
-        const startScrollEnforcement = () => {
-            resetScrollTop();
-            let elapsed = 0;
-            const timer = setInterval(() => {
-                resetScrollTop();
-                elapsed += 50;
-                if (elapsed >= 3000) clearInterval(timer);
-            }, 50);
-        };
-
-        document.addEventListener('click', (e) => {
-            const btn = e.target && e.target.closest && (
-                e.target.closest('.st-key-portal_navigation button') ||
-                e.target.closest('[data-testid="stSidebar"] button')
-            );
-            if (btn) startScrollEnforcement();
-        }, true);
-
-        let lastPageTitle = '';
-        const navTitleObserver = new MutationObserver(() => {
-            const heading = document.querySelector('.patient-page-title');
-            const titleText = heading ? heading.textContent : '';
-            if (titleText && titleText !== lastPageTitle) {
-                lastPageTitle = titleText;
-                startScrollEnforcement();
-            }
-        });
-        navTitleObserver.observe(document.body, {childList: true, subtree: true, characterData: true});
     })();""".replace(
         "TRANSLATIONS",
         json.dumps(CALENDAR_TRANSLATIONS | TABLE_TRANSLATIONS | WIDGET_TRANSLATIONS, ensure_ascii=True),
