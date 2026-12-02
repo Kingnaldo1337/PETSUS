@@ -32,6 +32,15 @@ def render_accessibility_controls(show_sidebar: bool = True) -> None:
     .card-help:hover::after,.card-help:focus::after{right:0;max-width:calc(100vw - 3rem);}
     /* O botão de abrir a sidebar pertence a stToolbar nas versões atuais. */
     #MainMenu,[data-testid="stToolbarActions"],[data-testid="stAppDeployButton"],footer:not(.auth-support){display:none!important;}
+    .stApp [data-testid="stHeader"] {
+        display:block!important;background:transparent!important;
+        height:0!important;min-height:0!important;max-height:none!important;
+        overflow:visible!important;pointer-events:none;
+    }
+    .stApp [data-testid="stToolbar"],
+    .stApp [data-testid="stSidebarCollapsedControl"] {
+        visibility:visible!important;overflow:visible!important;pointer-events:auto;
+    }
     [data-testid="stExpandSidebarButton"],
     [data-testid="stSidebarCollapsedControl"] button {
         display:inline-flex!important;align-items:center;gap:.35rem;
@@ -39,6 +48,7 @@ def render_accessibility_controls(show_sidebar: bool = True) -> None:
         min-width:44px;min-height:44px;padding:.35rem .65rem!important;
         background:#FFFFFF!important;color:#0B2459!important;
         border:1px solid #B6C4D6!important;border-radius:8px;
+        position:fixed!important;top:.5rem;left:.5rem;z-index:99999;pointer-events:auto;
     }
     [data-testid="stExpandSidebarButton"]::after,
     [data-testid="stSidebarCollapsedControl"] button::after {
@@ -54,6 +64,10 @@ def render_accessibility_controls(show_sidebar: bool = True) -> None:
         color:#FFFFFF!important;opacity:1!important;
     }
     .stApp [data-testid="stMain"] .block-container {padding-top:0.35rem!important;}
+    .stApp:has([data-testid="stExpandSidebarButton"]) [data-testid="stMain"] .block-container,
+    .stApp:has([data-testid="stSidebarCollapsedControl"]) [data-testid="stMain"] .block-container {
+        padding-top:3.75rem!important;
+    }
     """
     if large:
         css += "html{font-size:20px!important}.stApp p,.stApp label,.stApp li,.stApp input{font-size:1.1rem!important}.metric-label,.metric-sub,.small-note{font-size:1rem!important}"

@@ -75,7 +75,7 @@ def open_patient_process(process_id: str) -> None:
 def render_portal_styles(is_manager: bool = False) -> None:
     css = MOTION_CSS + """
     .patient-portal-marker {display:none;}
-    [data-testid="stHeader"], header[data-testid="stHeader"], [data-testid="stDecoration"] {display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;}
+    [data-testid="stDecoration"] {display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;}
     div[data-testid="stElementContainer"]:has(iframe),
     div[data-testid="stElementContainer"]:has(.patient-portal-marker),
     div[data-testid="stElementContainer"]:has(.manager-portal-marker),

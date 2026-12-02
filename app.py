@@ -46,7 +46,7 @@ st.markdown(
         html, body, .stApp { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
         .stApp input,.stApp textarea,.stApp button {font-family:inherit;}
         .stApp, [data-testid="stAppViewContainer"], .main { background: #F4F7FB; color: #0B2459; }
-        [data-testid="stHeader"], header[data-testid="stHeader"], [data-testid="stDecoration"] {
+        [data-testid="stDecoration"] {
             display: none !important;
             height: 0 !important;
             min-height: 0 !important;
