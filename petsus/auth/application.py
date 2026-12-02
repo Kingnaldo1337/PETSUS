@@ -729,6 +729,11 @@ def resolve_patient_for_registration(
 def render_auth_gate(store: AuthStore, base: pd.DataFrame) -> AuthUser:
     """Render login/register screen and stop execution until authenticated."""
     st.session_state["_auth_store_path"] = str(store.db_path)
+    from petsus.auth.testing import presentation_mode_enabled, presentation_user
+    if st.session_state.get("auth_presentation") and not presentation_mode_enabled():
+        st.session_state.pop("auth_user", None)
+        st.session_state.pop("auth_mfa_verified", None)
+        st.session_state.pop("auth_presentation", None)
     current = st.session_state.get("auth_user")
     if isinstance(current, dict) and current.get("id"):
         active_user = store.get_active_user(int(current["id"]))
@@ -761,6 +766,22 @@ def render_auth_gate(store: AuthStore, base: pd.DataFrame) -> AuthUser:
             st.error(test_setup_error)
 
     with st.container(key="auth_panel"):
+        if presentation_mode_enabled() and not test_setup_error:
+            st.subheader("Acesso para o workshop")
+            st.caption("Escolha um perfil para conhecer a plataforma, sem preencher CPF ou senha.")
+            for label, role in [("Entrar como paciente", ROLE_USER), ("Entrar como gestor", ROLE_MANAGER)]:
+                if st.button(label, key=f"presentation_{role}", use_container_width=True, type="primary"):
+                    try:
+                        user = presentation_user(store, role)
+                    except ValueError as exc:
+                        st.error(str(exc))
+                    else:
+                        store.record_auth_event(user.id, "login")
+                        st.session_state["auth_user"] = user.__dict__
+                        st.session_state["auth_mfa_verified"] = False
+                        st.session_state["auth_presentation"] = True
+                        st.rerun()
+            st.divider()
         login_tab, register_tab = st.tabs(["Entrar", "Criar conta"])
         with login_tab:
             _render_login(store)
@@ -1110,6 +1131,7 @@ def logout(store: AuthStore | None = None) -> None:
         store.cancel_login_challenge(str(pending["token"]))
     st.session_state.pop("auth_user", None)
     st.session_state.pop("auth_mfa_verified", None)
+    st.session_state.pop("auth_presentation", None)
     st.session_state.pop("login_challenge", None)
     st.session_state.pop("internal_management_account", None)
     st.session_state.pop("registration_challenge", None)

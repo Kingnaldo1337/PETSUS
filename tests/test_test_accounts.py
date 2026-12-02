@@ -43,6 +43,31 @@ def test_only_marked_test_accounts_skip_mfa_and_still_require_correct_password(t
         assert conn.execute("SELECT COUNT(*) FROM users WHERE is_test_account = 1").fetchone()[0] == 2
 
 
+@pytest.mark.parametrize("role", ["usuario", "gestor"])
+def test_workshop_one_click_login_and_disable(test_setup, monkeypatch, role):
+    store, base = test_setup
+    monkeypatch.setenv("PETSUS_PRESENTATION_MODE", "true")
+    script = f'''
+from pathlib import Path
+import pandas as pd
+import streamlit as st
+from auth import AuthStore, render_auth_gate
+user = render_auth_gate(AuthStore(Path({str(store.db_path)!r})), pd.DataFrame({{"paciente_id": ["PAC1", "PAC2"]}}))
+st.success("PROTEGIDO:" + user.role)
+'''
+    app = AppTest.from_string(script).run()
+    assert not app.exception
+    app.button(key=f"presentation_{role}").click().run()
+    assert not app.exception
+    assert app.session_state["auth_user"]["role"] == role
+    assert any(item.value == "PROTEGIDO:" + role for item in app.success)
+    monkeypatch.setenv("PETSUS_PRESENTATION_MODE", "false")
+    app.run()
+    assert not app.exception
+    assert not app.success
+    assert not any(str(button.key).startswith("presentation_") for button in app.button)
+
+
 @pytest.mark.parametrize("cpf,password,role", [
     ("11111111111", "senha-gestor-teste", "gestor"),
     ("22222222222", "senha-paciente-teste", "usuario"),

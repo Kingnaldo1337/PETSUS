@@ -9,6 +9,23 @@ def test_mode_enabled() -> bool:
     return setting("PETSUS_TEST_MODE").lower() in {"true", "1", "yes", "sim"}
 
 
+def presentation_mode_enabled() -> bool:
+    # Temporário para o workshop. Desativar nos Secrets ao fim da apresentação.
+    return test_mode_enabled() and setting("PETSUS_PRESENTATION_MODE", "true").lower() in {"true", "1", "yes", "sim"}
+
+
+def presentation_user(store, role):
+    if not presentation_mode_enabled() or role not in {ROLE_MANAGER, ROLE_USER}:
+        raise ValueError("O acesso de apresentação está desativado.")
+    prefix = "GESTOR" if role == ROLE_MANAGER else "PACIENTE"
+    cpf = store.normalize_cpf(setting(f"PETSUS_TEST_{prefix}_CPF"))
+    with store._connect() as conn:
+        row = conn.execute("SELECT * FROM users WHERE cpf_lookup = ? AND active = 1", (store._lookup_key(cpf),)).fetchone()
+    if row is None or row["role"] != role or not store._test_account_enabled(row):
+        raise ValueError("A conta de apresentação não está disponível. Confira a configuração das contas de teste.")
+    return store._row_to_user(row)
+
+
 def bootstrap_test_accounts(store, base) -> None:
     if not test_mode_enabled():
         return
