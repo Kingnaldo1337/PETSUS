@@ -89,6 +89,8 @@ def test_patient_portal_has_only_own_processes_and_no_analytics(portal_source):
         assert not app.exception, page
         assert not app.get("plotly_chart"), page
     assert app.text_area
+    assert any(tab.label == "Tutorial em vídeo" for tab in app.tabs)
+    assert len(app.get("video")) == 1
 
 
 def test_feedback_is_registered_and_patient_can_track_own_report(portal_source):
@@ -134,6 +136,8 @@ def test_every_manager_page_renders_and_empty_results_are_handled(portal_source)
     for page in navigation_for(True)[0][1:]:
         navigate(app, page)
         assert not app.exception, page
+    assert any(tab.label == "Tutorial em vídeo" for tab in app.tabs)
+    assert len(app.get("video")) == 1
     navigate(app, "Visão Geral")
     app.text_input(key="filter_search").input("nenhum-resultado-inexistente").run()
     assert not app.exception

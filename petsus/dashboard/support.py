@@ -130,8 +130,18 @@ def render_support_page(user, store, base: pd.DataFrame, metadata: dict) -> None
     tab_labels = ["Relatar e acompanhar", "Glossário" if user.is_manager else "Significado das palavras", "Sobre os dados", "Avaliar uso"]
     if not user.is_manager:
         tab_labels.append("Principais dúvidas")
+    tab_labels.append("Tutorial em vídeo")
     tabs = st.tabs(tab_labels)
     feedback_tab, glossary_tab, about_tab, survey_tab = tabs[:4]
+    with tabs[-1]:
+        profile = "Gestor" if user.is_manager else "Paciente"
+        st.subheader("Tutorial em vídeo")
+        st.write(f"Assista ao passo a passo de uso da plataforma no perfil de {profile.lower()}.")
+        video_path = Path(__file__).resolve().parents[2] / "videos" / f"Perfil {profile}.MP4"
+        if video_path.is_file():
+            st.video(str(video_path), format="video/mp4")
+        else:
+            st.info("O vídeo deste perfil ainda não está disponível.")
     if not user.is_manager:
         with tabs[4]:
             render_patient_faq()

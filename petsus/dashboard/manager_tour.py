@@ -66,7 +66,7 @@ PAGE_GUIDES = {
     "Ajuda e feedback": (
         "Encontre contatos, acompanhe relatos e consulte as definições e informações sobre os dados.",
         ('.st-key-patient_contacts', 'Contatos de apoio', 'Consulte os contatos disponíveis para suporte e orientação.'),
-        ('[data-testid="stTabs"] [role="tablist"]', 'Seções de ajuda', 'Acesse os relatos recebidos, o glossário, as informações sobre os dados e a avaliação de uso.'),
+        ('[data-testid="stTabs"] [role="tablist"]', 'Seções de ajuda', 'Acesse os relatos recebidos, o glossário, as informações sobre os dados, a avaliação de uso e o tutorial em vídeo do gestor.'),
         ('[data-testid="stTabs"] [role="tabpanel"]:not([hidden])', 'Relatos e acompanhamento', 'Consulte as solicitações na seção de relatos. Evite incluir CPF, senhas ou dados clínicos nas mensagens.'),
     ),
 }

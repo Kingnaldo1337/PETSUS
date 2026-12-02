@@ -23,7 +23,7 @@
   'Ajuda e feedback': [
     ['.st-key-patient_header', 'Ajuda e contato', 'Aqui você encontra contatos, pode relatar problemas e consultar explicações sobre o portal.'],
     ['.st-key-patient_contacts', 'Encontre os contatos', 'Consulte os contatos disponíveis para procurar a equipe responsável pelo seu acompanhamento.'],
-    ['[data-testid="stTabs"] [role="tablist"]', 'Escolha o tipo de ajuda', 'As abas reúnem os relatos e respostas, o significado das palavras, informações sobre os dados, a avaliação de uso e as principais dúvidas.'],
+    ['[data-testid="stTabs"] [role="tablist"]', 'Escolha o tipo de ajuda', 'As abas reúnem relatos e respostas, significado das palavras, informações sobre os dados, avaliação de uso, principais dúvidas e o tutorial em vídeo do paciente.'],
     ['[data-testid="stTabs"] [role="tabpanel"]:not([hidden])', 'Use a seção escolhida', 'Em Relatar e acompanhar, você pode registrar um problema e consultar a resposta da equipe. Selecione outra aba para acessar os demais conteúdos.'],
     ['.st-key-support_chat_launcher', 'Pergunte sobre o portal', 'Use Tirar dúvidas para receber orientação sobre o uso da plataforma. Evite informar dados pessoais.']
   ],
